@@ -20,7 +20,7 @@ $sql = "
 ";
 $result = $conn->query($sql);
 
-$slotSummary = $conn->query("SELECT slot_label, booked_seats, remaining_seats, max_seats FROM slot_availability ORDER BY slot_id ASC");
+$slotSummary = $conn->query("SELECT t.slot_label, COUNT(s.student_id) AS booked_seats, (t.max_seats - COUNT(s.student_id)) AS remaining_seats, t.max_seats FROM timeslots t LEFT JOIN students s ON t.slot_id = s.slot_id GROUP BY t.slot_id, t.slot_label, t.max_seats ORDER BY t.slot_id ASC");
 ?>
 <!DOCTYPE html>
 <html lang="en">
